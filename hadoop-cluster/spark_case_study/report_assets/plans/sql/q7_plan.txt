@@ -1,0 +1,145 @@
+== Parsed Logical Plan ==
+'Sort ['tip_rate DESC NULLS LAST], true
++- 'Project ['Zone, 'Borough, 'trip_count, 'tip_rate, 'global_tip_rate]
+   +- 'Filter ('tip_rate > 'global_tip_rate)
+      +- 'SubqueryAlias final_rates
+         +- 'Project ['stats.Zone, 'stats.Borough, 'stats.trip_count, 'stats.tip_rate, 'global_avg.global_tip_rate]
+            +- 'Join Cross
+               :- 'SubqueryAlias stats
+               :  +- 'UnresolvedHaving ('COUNT(1) >= 1000)
+               :     +- 'Aggregate ['z.Zone, 'z.Borough], ['z.Zone, 'z.Borough, 'COUNT(1) AS trip_count#5655, ('SUM('t.tip_amount) / 'SUM('t.fare_amount)) AS tip_rate#5656]
+               :        +- 'Join LeftOuter, ('t.PULocationID = 'z.LocationID)
+               :           :- 'SubqueryAlias t
+               :           :  +- 'UnresolvedRelation [trips]
+               :           +- 'SubqueryAlias z
+               :              +- 'UnresolvedRelation [zones]
+               +- 'SubqueryAlias global_avg
+                  +- 'Project ['AVG('tip_rate) AS global_tip_rate#5658]
+                     +- 'SubqueryAlias rates
+                        +- 'UnresolvedHaving ('COUNT(1) >= 1000)
+                           +- 'Aggregate ['z.Zone], ['z.Zone, ('SUM('t.tip_amount) / 'SUM('t.fare_amount)) AS tip_rate#5657]
+                              +- 'Join LeftOuter, ('t.PULocationID = 'z.LocationID)
+                                 :- 'SubqueryAlias t
+                                 :  +- 'UnresolvedRelation [trips]
+                                 +- 'SubqueryAlias z
+                                    +- 'UnresolvedRelation [zones]
+
+== Analyzed Logical Plan ==
+Zone: string, Borough: string, trip_count: bigint, tip_rate: double, global_tip_rate: double
+Sort [tip_rate#5656 DESC NULLS LAST], true
++- Project [Zone#115, Borough#114, trip_count#5655L, tip_rate#5656, global_tip_rate#5658]
+   +- Filter (tip_rate#5656 > global_tip_rate#5658)
+      +- SubqueryAlias final_rates
+         +- Project [Zone#115, Borough#114, trip_count#5655L, tip_rate#5656, global_tip_rate#5658]
+            +- Join Cross
+               :- SubqueryAlias stats
+               :  +- Project [Zone#115, Borough#114, trip_count#5655L, tip_rate#5656]
+               :     +- Filter (count(1)#5667L >= cast(1000 as bigint))
+               :        +- Aggregate [Zone#115, Borough#114], [Zone#115, Borough#114, count(1) AS trip_count#5655L, (sum(tip_amount#8) / sum(fare_amount#7)) AS tip_rate#5656, count(1) AS count(1)#5667L]
+               :           +- Join LeftOuter, (PULocationID#2 = LocationID#113)
+               :              :- SubqueryAlias t
+               :              :  +- SubqueryAlias trips
+               :              :     +- Relation[pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] parquet
+               :              +- SubqueryAlias z
+               :                 +- SubqueryAlias zones
+               :                    +- Filter isnotnull(LocationID#113)
+               :                       +- Project [cast(LocationID#105 as int) AS LocationID#113, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+               :                          +- Relation[LocationID#105,Borough#106,Zone#107,service_zone#108] csv
+               +- SubqueryAlias global_avg
+                  +- Aggregate [avg(tip_rate#5657) AS global_tip_rate#5658]
+                     +- SubqueryAlias rates
+                        +- Project [Zone#115, tip_rate#5657]
+                           +- Filter (count(1)#5669L >= cast(1000 as bigint))
+                              +- Aggregate [Zone#115], [Zone#115, (sum(tip_amount#8) / sum(fare_amount#7)) AS tip_rate#5657, count(1) AS count(1)#5669L]
+                                 +- Join LeftOuter, (PULocationID#2 = LocationID#113)
+                                    :- SubqueryAlias t
+                                    :  +- SubqueryAlias trips
+                                    :     +- Relation[pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] parquet
+                                    +- SubqueryAlias z
+                                       +- SubqueryAlias zones
+                                          +- Filter isnotnull(LocationID#113)
+                                             +- Project [cast(LocationID#105 as int) AS LocationID#113, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                                                +- Relation[LocationID#105,Borough#106,Zone#107,service_zone#108] csv
+
+== Optimized Logical Plan ==
+Sort [tip_rate#5656 DESC NULLS LAST], true
++- Join Cross, (tip_rate#5656 > global_tip_rate#5658)
+   :- Project [Zone#115, Borough#114, trip_count#5655L, tip_rate#5656]
+   :  +- Filter ((count(1)#5667L >= 1000) AND isnotnull(tip_rate#5656))
+   :     +- Aggregate [Zone#115, Borough#114], [Zone#115, Borough#114, count(1) AS trip_count#5655L, (sum(tip_amount#8) / sum(fare_amount#7)) AS tip_rate#5656, count(1) AS count(1)#5667L]
+   :        +- Project [fare_amount#7, tip_amount#8, Borough#114, Zone#115]
+   :           +- Join LeftOuter, (PULocationID#2 = LocationID#113)
+   :              :- Project [PULocationID#2, fare_amount#7, tip_amount#8]
+   :              :  +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+   :              :        +- *(1) ColumnarToRow
+   :              :           +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+   :              +- Project [LocationID#113, Borough#114, Zone#115]
+   :                 +- Filter isnotnull(LocationID#113)
+   :                    +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+   :                          +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+   :                             +- *(1) Filter isnotnull(LocationID#105)
+   :                                +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>
+   +- Filter isnotnull(global_tip_rate#5658)
+      +- Aggregate [avg(tip_rate#5657) AS global_tip_rate#5658]
+         +- Project [tip_rate#5657]
+            +- Filter (count(1)#5669L >= 1000)
+               +- Aggregate [Zone#115], [(sum(tip_amount#8) / sum(fare_amount#7)) AS tip_rate#5657, count(1) AS count(1)#5669L]
+                  +- Project [fare_amount#7, tip_amount#8, Zone#115]
+                     +- Join LeftOuter, (PULocationID#2 = LocationID#113)
+                        :- Project [PULocationID#2, fare_amount#7, tip_amount#8]
+                        :  +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+                        :        +- *(1) ColumnarToRow
+                        :           +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+                        +- Project [LocationID#113, Zone#115]
+                           +- Filter isnotnull(LocationID#113)
+                              +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+                                    +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                                       +- *(1) Filter isnotnull(LocationID#105)
+                                          +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [tip_rate#5656 DESC NULLS LAST], true, 0
+   +- Exchange rangepartitioning(tip_rate#5656 DESC NULLS LAST, 200), true, [id=#2887]
+      +- BroadcastNestedLoopJoin BuildRight, Cross, (tip_rate#5656 > global_tip_rate#5658)
+         :- Project [Zone#115, Borough#114, trip_count#5655L, tip_rate#5656]
+         :  +- Filter ((count(1)#5667L >= 1000) AND isnotnull(tip_rate#5656))
+         :     +- HashAggregate(keys=[Zone#115, Borough#114], functions=[count(1), sum(tip_amount#8), sum(fare_amount#7)], output=[Zone#115, Borough#114, trip_count#5655L, tip_rate#5656, count(1)#5667L])
+         :        +- Exchange hashpartitioning(Zone#115, Borough#114, 200), true, [id=#2865]
+         :           +- HashAggregate(keys=[Zone#115, Borough#114], functions=[partial_count(1), partial_sum(tip_amount#8), partial_sum(fare_amount#7)], output=[Zone#115, Borough#114, count#7065L, sum#6265, sum#6266])
+         :              +- Project [fare_amount#7, tip_amount#8, Borough#114, Zone#115]
+         :                 +- BroadcastHashJoin [PULocationID#2], [LocationID#113], LeftOuter, BuildRight
+         :                    :- InMemoryTableScan [PULocationID#2, fare_amount#7, tip_amount#8]
+         :                    :     +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+         :                    :           +- *(1) ColumnarToRow
+         :                    :              +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+         :                    +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint))), [id=#2860]
+         :                       +- Filter isnotnull(LocationID#113)
+         :                          +- InMemoryTableScan [LocationID#113, Borough#114, Zone#115], [isnotnull(LocationID#113)]
+         :                                +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+         :                                      +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+         :                                         +- *(1) Filter isnotnull(LocationID#105)
+         :                                            +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>
+         +- BroadcastExchange IdentityBroadcastMode, [id=#2884]
+            +- Filter isnotnull(global_tip_rate#5658)
+               +- HashAggregate(keys=[], functions=[avg(tip_rate#5657)], output=[global_tip_rate#5658])
+                  +- Exchange SinglePartition, true, [id=#2880]
+                     +- HashAggregate(keys=[], functions=[partial_avg(tip_rate#5657)], output=[sum#6270, count#6271L])
+                        +- Project [tip_rate#5657]
+                           +- Filter (count(1)#5669L >= 1000)
+                              +- HashAggregate(keys=[Zone#115], functions=[sum(tip_amount#8), sum(fare_amount#7), count(1)], output=[tip_rate#5657, count(1)#5669L])
+                                 +- Exchange hashpartitioning(Zone#115, 200), true, [id=#2874]
+                                    +- HashAggregate(keys=[Zone#115], functions=[partial_sum(tip_amount#8), partial_sum(fare_amount#7), partial_count(1)], output=[Zone#115, sum#6275, sum#6276, count#6277L])
+                                       +- Project [fare_amount#7, tip_amount#8, Zone#115]
+                                          +- BroadcastHashJoin [PULocationID#2], [LocationID#113], LeftOuter, BuildRight
+                                             :- InMemoryTableScan [PULocationID#2, fare_amount#7, tip_amount#8]
+                                             :     +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+                                             :           +- *(1) ColumnarToRow
+                                             :              +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+                                             +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint))), [id=#2869]
+                                                +- Filter isnotnull(LocationID#113)
+                                                   +- InMemoryTableScan [LocationID#113, Zone#115], [isnotnull(LocationID#113)]
+                                                         +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+                                                               +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                                                                  +- *(1) Filter isnotnull(LocationID#105)
+                                                                     +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>

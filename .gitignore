@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw data and large files (We don't want to upload 2GB of data to Github)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.parquet
+spark_case_study/data/raw/*.csv
+hadoop-cluster/spark_case_study/data/raw/*.csv
+
+# LaTeX Document Files (Do not push report drafts to the code repo)
+*.tex
+*.pdf
+*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+desktop.ini

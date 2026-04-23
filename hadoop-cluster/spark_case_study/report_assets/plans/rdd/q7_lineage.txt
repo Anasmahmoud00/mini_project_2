@@ -1,0 +1,13 @@
+(22) PythonRDD[99] at RDD at PythonRDD.scala:53 []
+ |   MapPartitionsRDD[98] at mapPartitions at PythonRDD.scala:133 []
+ |   ShuffledRDD[97] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(22) PairwiseRDD[96] at reduceByKey at /tmp/project/spark_case_study/rdd/queries.py:248 []
+    |   PythonRDD[95] at reduceByKey at /tmp/project/spark_case_study/rdd/queries.py:248 []
+    |   PythonRDD[11] at RDD at PythonRDD.scala:53 []
+    |       CachedPartitions: 22; MemorySize: 704.4 KiB; ExternalBlockStoreSize: 0.0 B; DiskSize: 0.0 B
+    |   MapPartitionsRDD[10] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |   MapPartitionsRDD[9] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |   SQLExecutionRDD[8] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |   MapPartitionsRDD[7] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |   MapPartitionsRDD[6] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |   FileScanRDD[5] at javaToPython at NativeMethodAccessorImpl.java:0 []

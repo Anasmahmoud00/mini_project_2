@@ -1,0 +1,7 @@
+# Hadoop and project data
+hadoop_data/
+*.zip
+*.log
+__pycache__/
+.venv/
+.env

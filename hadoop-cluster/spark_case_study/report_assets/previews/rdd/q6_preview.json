@@ -1,0 +1,122 @@
+[
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-01",
+    "daily_revenue": 8783.699999999993,
+    "cumulative_revenue": 8783.699999999993
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-02",
+    "daily_revenue": 6128.55,
+    "cumulative_revenue": 14912.249999999993
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-03",
+    "daily_revenue": 6487.989999999997,
+    "cumulative_revenue": 21400.23999999999
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-04",
+    "daily_revenue": 7465.619999999998,
+    "cumulative_revenue": 28865.85999999999
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-05",
+    "daily_revenue": 7962.8499999999985,
+    "cumulative_revenue": 36828.70999999999
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-06",
+    "daily_revenue": 7724.419999999996,
+    "cumulative_revenue": 44553.12999999999
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-07",
+    "daily_revenue": 9518.629999999997,
+    "cumulative_revenue": 54071.75999999999
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-08",
+    "daily_revenue": 7377.939999999998,
+    "cumulative_revenue": 61449.69999999998
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-09",
+    "daily_revenue": 7323.089999999997,
+    "cumulative_revenue": 68772.78999999998
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-10",
+    "daily_revenue": 8366.009999999995,
+    "cumulative_revenue": 77138.79999999997
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-11",
+    "daily_revenue": 9360.690000000002,
+    "cumulative_revenue": 86499.48999999998
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-12",
+    "daily_revenue": 7861.959999999997,
+    "cumulative_revenue": 94361.44999999997
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-13",
+    "daily_revenue": 7766.089999999997,
+    "cumulative_revenue": 102127.53999999996
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-14",
+    "daily_revenue": 7026.359999999999,
+    "cumulative_revenue": 109153.89999999997
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-15",
+    "daily_revenue": 7858.779999999997,
+    "cumulative_revenue": 117012.67999999996
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-16",
+    "daily_revenue": 8287.489999999996,
+    "cumulative_revenue": 125300.16999999995
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-17",
+    "daily_revenue": 7462.999999999996,
+    "cumulative_revenue": 132763.16999999995
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-18",
+    "daily_revenue": 6304.969999999998,
+    "cumulative_revenue": 139068.13999999996
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-19",
+    "daily_revenue": 6202.579999999999,
+    "cumulative_revenue": 145270.71999999994
+  },
+  {
+    "Zone": "Unknown",
+    "pickup_date": "2015-01-20",
+    "daily_revenue": 6659.5899999999965,
+    "cumulative_revenue": 151930.30999999994
+  }
+]

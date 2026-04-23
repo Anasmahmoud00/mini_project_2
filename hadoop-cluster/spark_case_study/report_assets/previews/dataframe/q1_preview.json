@@ -1,0 +1,182 @@
+[
+  {
+    "pickup_datetime": "2016-01-18T19:07:29",
+    "dropoff_datetime": "2016-01-18T19:41:21",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64453887939453,
+    "total_amount": 71.8,
+    "trip_duration_min": 33.86666666666667
+  },
+  {
+    "pickup_datetime": "2016-01-18T19:26:03",
+    "dropoff_datetime": "2016-01-18T20:07:35",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.644569396972656,
+    "total_amount": 69.99,
+    "trip_duration_min": 41.53333333333333
+  },
+  {
+    "pickup_datetime": "2016-01-18T20:06:10",
+    "dropoff_datetime": "2016-01-18T20:46:13",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64863204956055,
+    "total_amount": 69.99,
+    "trip_duration_min": 40.05
+  },
+  {
+    "pickup_datetime": "2016-01-18T21:22:27",
+    "dropoff_datetime": "2016-01-18T22:11:11",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64507293701172,
+    "total_amount": 72.3,
+    "trip_duration_min": 48.733333333333334
+  },
+  {
+    "pickup_datetime": "2016-01-18T23:00:13",
+    "dropoff_datetime": "2016-01-18T23:37:51",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64562225341797,
+    "total_amount": 65.34,
+    "trip_duration_min": 37.63333333333333
+  },
+  {
+    "pickup_datetime": "2016-03-05T20:08:55",
+    "dropoff_datetime": "2016-03-05T20:47:50",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.645233154296875,
+    "total_amount": 63.35,
+    "trip_duration_min": 38.916666666666664
+  },
+  {
+    "pickup_datetime": "2016-02-12T18:47:01",
+    "dropoff_datetime": "2016-02-12T19:37:01",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64152145385742,
+    "total_amount": 75.41,
+    "trip_duration_min": 50.0
+  },
+  {
+    "pickup_datetime": "2016-02-12T22:59:36",
+    "dropoff_datetime": "2016-02-12T23:27:49",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.73667526245117,
+    "total_amount": 65.3,
+    "trip_duration_min": 28.216666666666665
+  },
+  {
+    "pickup_datetime": "2016-02-12T23:17:34",
+    "dropoff_datetime": "2016-02-12T23:53:34",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.76906204223633,
+    "total_amount": 71.5,
+    "trip_duration_min": 36.0
+  },
+  {
+    "pickup_datetime": "2016-01-22T22:50:49",
+    "dropoff_datetime": "2016-01-22T23:21:49",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64226150512695,
+    "total_amount": 70.01,
+    "trip_duration_min": 31.0
+  },
+  {
+    "pickup_datetime": "2016-02-14T18:14:38",
+    "dropoff_datetime": "2016-02-14T18:48:38",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.77149200439453,
+    "total_amount": 72.92,
+    "trip_duration_min": 34.0
+  },
+  {
+    "pickup_datetime": "2016-02-14T20:36:11",
+    "dropoff_datetime": "2016-02-14T21:36:20",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.75678253173828,
+    "total_amount": 70.01,
+    "trip_duration_min": 60.15
+  },
+  {
+    "pickup_datetime": "2016-03-20T20:40:38",
+    "dropoff_datetime": "2016-03-20T21:22:42",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.6455192565918,
+    "total_amount": 63.35,
+    "trip_duration_min": 42.06666666666667
+  },
+  {
+    "pickup_datetime": "2016-03-20T22:38:41",
+    "dropoff_datetime": "2016-03-20T23:19:29",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.64556121826172,
+    "total_amount": 69.99,
+    "trip_duration_min": 40.8
+  },
+  {
+    "pickup_datetime": "2016-03-30T19:25:47",
+    "dropoff_datetime": "2016-03-30T20:23:47",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.641910552978516,
+    "total_amount": 62.84,
+    "trip_duration_min": 58.0
+  },
+  {
+    "pickup_datetime": "2016-02-06T22:32:43",
+    "dropoff_datetime": "2016-02-06T23:02:37",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.643524169921875,
+    "total_amount": 68.79,
+    "trip_duration_min": 29.9
+  },
+  {
+    "pickup_datetime": "2016-03-22T19:52:36",
+    "dropoff_datetime": "2016-03-22T20:36:26",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.722930908203125,
+    "total_amount": 61.3,
+    "trip_duration_min": 43.833333333333336
+  },
+  {
+    "pickup_datetime": "2016-03-22T22:56:58",
+    "dropoff_datetime": "2016-03-22T23:26:16",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.75690841674805,
+    "total_amount": 60.8,
+    "trip_duration_min": 29.3
+  },
+  {
+    "pickup_datetime": "2016-03-06T19:06:50",
+    "dropoff_datetime": "2016-03-06T20:00:50",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.643890380859375,
+    "total_amount": 70.01,
+    "trip_duration_min": 54.0
+  },
+  {
+    "pickup_datetime": "2016-03-19T18:02:45",
+    "dropoff_datetime": "2016-03-19T18:36:21",
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "trip_distance": 40.76980209350586,
+    "total_amount": 98.19,
+    "trip_duration_min": 33.6
+  }
+]

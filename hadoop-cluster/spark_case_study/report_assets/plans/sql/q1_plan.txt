@@ -1,0 +1,26 @@
+== Parsed Logical Plan ==
+'Project ['pickup_datetime, 'dropoff_datetime, 'PULocationID, 'DOLocationID, 'trip_distance, 'total_amount, 'trip_duration_min]
++- 'Filter (((('pickup_hour >= 18) AND ('pickup_hour <= 23)) AND ('trip_distance > 10)) AND (('total_amount > 60) AND ('trip_duration_min > 20)))
+   +- 'UnresolvedRelation [trips]
+
+== Analyzed Logical Plan ==
+pickup_datetime: timestamp, dropoff_datetime: timestamp, PULocationID: int, DOLocationID: int, trip_distance: double, total_amount: double, trip_duration_min: double
+Project [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, trip_distance#5, total_amount#9, trip_duration_min#11]
++- Filter ((((pickup_hour#10 >= 18) AND (pickup_hour#10 <= 23)) AND (trip_distance#5 > cast(10 as double))) AND ((total_amount#9 > cast(60 as double)) AND (trip_duration_min#11 > cast(20 as double))))
+   +- SubqueryAlias trips
+      +- Relation[pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] parquet
+
+== Optimized Logical Plan ==
+Project [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, trip_distance#5, total_amount#9, trip_duration_min#11]
++- Filter ((((((((isnotnull(total_amount#9) AND isnotnull(pickup_hour#10)) AND isnotnull(trip_duration_min#11)) AND isnotnull(trip_distance#5)) AND (pickup_hour#10 >= 18)) AND (pickup_hour#10 <= 23)) AND (trip_distance#5 > 10.0)) AND (total_amount#9 > 60.0)) AND (trip_duration_min#11 > 20.0))
+   +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+         +- *(1) ColumnarToRow
+            +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+
+== Physical Plan ==
+*(1) Project [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, trip_distance#5, total_amount#9, trip_duration_min#11]
++- *(1) Filter ((((((((isnotnull(total_amount#9) AND isnotnull(pickup_hour#10)) AND isnotnull(trip_duration_min#11)) AND isnotnull(trip_distance#5)) AND (pickup_hour#10 >= 18)) AND (pickup_hour#10 <= 23)) AND (trip_distance#5 > 10.0)) AND (total_amount#9 > 60.0)) AND (trip_duration_min#11 > 20.0))
+   +- InMemoryTableScan [DOLocationID#3, PULocationID#2, dropoff_datetime#1, pickup_datetime#0, pickup_hour#10, total_amount#9, trip_distance#5, trip_duration_min#11], [isnotnull(total_amount#9), isnotnull(pickup_hour#10), isnotnull(trip_duration_min#11), isnotnull(trip_distance#5), (pickup_hour#10 >= 18), (pickup_hour#10 <= 23), (trip_distance#5 > 10.0), (total_amount#9 > 60.0), (trip_duration_min#11 > 20.0)]
+         +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+               +- *(1) ColumnarToRow
+                  +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...

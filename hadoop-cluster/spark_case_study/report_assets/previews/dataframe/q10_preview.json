@@ -1,0 +1,122 @@
+[
+  {
+    "pickup_date": "2015-01-01",
+    "trip_count": 331,
+    "total_revenue": 8783.699999999993,
+    "avg_duration_min": 10.544310171198388
+  },
+  {
+    "pickup_date": "2015-01-02",
+    "trip_count": 251,
+    "total_revenue": 6128.55,
+    "avg_duration_min": 9.431806108897744
+  },
+  {
+    "pickup_date": "2015-01-03",
+    "trip_count": 244,
+    "total_revenue": 6487.989999999997,
+    "avg_duration_min": 9.819398907103825
+  },
+  {
+    "pickup_date": "2015-01-04",
+    "trip_count": 200,
+    "total_revenue": 7465.619999999998,
+    "avg_duration_min": 10.268500000000001
+  },
+  {
+    "pickup_date": "2015-01-05",
+    "trip_count": 283,
+    "total_revenue": 7962.8499999999985,
+    "avg_duration_min": 20.46766784452297
+  },
+  {
+    "pickup_date": "2015-01-06",
+    "trip_count": 299,
+    "total_revenue": 7724.419999999996,
+    "avg_duration_min": 18.309141583054625
+  },
+  {
+    "pickup_date": "2015-01-07",
+    "trip_count": 321,
+    "total_revenue": 9518.629999999997,
+    "avg_duration_min": 12.151090342679128
+  },
+  {
+    "pickup_date": "2015-01-08",
+    "trip_count": 310,
+    "total_revenue": 7377.939999999998,
+    "avg_duration_min": 12.060161290322581
+  },
+  {
+    "pickup_date": "2015-01-09",
+    "trip_count": 297,
+    "total_revenue": 7323.089999999997,
+    "avg_duration_min": 12.27946127946128
+  },
+  {
+    "pickup_date": "2015-01-10",
+    "trip_count": 355,
+    "total_revenue": 8366.009999999995,
+    "avg_duration_min": 9.710234741784037
+  },
+  {
+    "pickup_date": "2015-01-11",
+    "trip_count": 326,
+    "total_revenue": 9360.690000000002,
+    "avg_duration_min": 9.207515337423313
+  },
+  {
+    "pickup_date": "2015-01-12",
+    "trip_count": 261,
+    "total_revenue": 7861.959999999997,
+    "avg_duration_min": 11.170625798212004
+  },
+  {
+    "pickup_date": "2015-01-13",
+    "trip_count": 328,
+    "total_revenue": 7766.089999999997,
+    "avg_duration_min": 14.425914634146341
+  },
+  {
+    "pickup_date": "2015-01-14",
+    "trip_count": 296,
+    "total_revenue": 7026.359999999999,
+    "avg_duration_min": 13.262105855855856
+  },
+  {
+    "pickup_date": "2015-01-15",
+    "trip_count": 339,
+    "total_revenue": 7858.779999999997,
+    "avg_duration_min": 12.901327433628316
+  },
+  {
+    "pickup_date": "2015-01-16",
+    "trip_count": 309,
+    "total_revenue": 8287.489999999996,
+    "avg_duration_min": 11.318554476806904
+  },
+  {
+    "pickup_date": "2015-01-17",
+    "trip_count": 297,
+    "total_revenue": 7462.999999999996,
+    "avg_duration_min": 12.005331088664423
+  },
+  {
+    "pickup_date": "2015-01-18",
+    "trip_count": 233,
+    "total_revenue": 6304.969999999998,
+    "avg_duration_min": 10.643419170243204
+  },
+  {
+    "pickup_date": "2015-01-19",
+    "trip_count": 237,
+    "total_revenue": 6202.579999999999,
+    "avg_duration_min": 10.641912798874824
+  },
+  {
+    "pickup_date": "2015-01-20",
+    "trip_count": 257,
+    "total_revenue": 6659.5899999999965,
+    "avg_duration_min": 12.201556420233464
+  }
+]

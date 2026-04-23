@@ -1,0 +1,122 @@
+[
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 0,
+    "trip_count": 857,
+    "revenue": 27217.370000000017
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 1,
+    "trip_count": 694,
+    "revenue": 19898.850000000006
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 2,
+    "trip_count": 532,
+    "revenue": 14233.300000000001
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 3,
+    "trip_count": 433,
+    "revenue": 12030.179999999997
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 4,
+    "trip_count": 417,
+    "revenue": 12715.529999999995
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 5,
+    "trip_count": 452,
+    "revenue": 13776.929999999998
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 6,
+    "trip_count": 766,
+    "revenue": 21145.190000000002
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 7,
+    "trip_count": 1085,
+    "revenue": 24611.80000000003
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 8,
+    "trip_count": 1063,
+    "revenue": 25363.34000000003
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 9,
+    "trip_count": 1029,
+    "revenue": 26125.240000000027
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 10,
+    "trip_count": 984,
+    "revenue": 26106.010000000028
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 11,
+    "trip_count": 1030,
+    "revenue": 26310.53000000004
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 12,
+    "trip_count": 1174,
+    "revenue": 31613.53000000005
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 13,
+    "trip_count": 1223,
+    "revenue": 36016.300000000054
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 14,
+    "trip_count": 1307,
+    "revenue": 34403.210000000065
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 15,
+    "trip_count": 1310,
+    "revenue": 37392.290000000045
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 16,
+    "trip_count": 1339,
+    "revenue": 40061.200000000026
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 17,
+    "trip_count": 1454,
+    "revenue": 41300.59000000003
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 18,
+    "trip_count": 1438,
+    "revenue": 36917.10000000003
+  },
+  {
+    "Borough": "Unknown",
+    "pickup_hour": 19,
+    "trip_count": 1330,
+    "revenue": 32174.070000000047
+  }
+]

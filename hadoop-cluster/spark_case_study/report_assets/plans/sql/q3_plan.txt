@@ -1,0 +1,32 @@
+== Parsed Logical Plan ==
+'Sort ['pickup_hour ASC NULLS FIRST, 'payment_type ASC NULLS FIRST], true
++- 'Aggregate ['pickup_hour, 'payment_type], ['pickup_hour, 'payment_type, 'COUNT(1) AS trip_count#1780, 'SUM('total_amount) AS revenue#1781, 'AVG('tip_amount) AS avg_tip#1782]
+   +- 'UnresolvedRelation [trips]
+
+== Analyzed Logical Plan ==
+pickup_hour: int, payment_type: string, trip_count: bigint, revenue: double, avg_tip: double
+Project [pickup_hour#10, payment_type#6, trip_count#1780L, revenue#1781, avg_tip#1782]
++- Sort [pickup_hour#10 ASC NULLS FIRST, payment_type#6 ASC NULLS FIRST], true
+   +- Aggregate [pickup_hour#10, payment_type#6], [pickup_hour#10, payment_type#6, count(1) AS trip_count#1780L, sum(total_amount#9) AS revenue#1781, avg(tip_amount#8) AS avg_tip#1782]
+      +- SubqueryAlias trips
+         +- Relation[pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] parquet
+
+== Optimized Logical Plan ==
+Sort [pickup_hour#10 ASC NULLS FIRST, payment_type#6 ASC NULLS FIRST], true
++- Aggregate [pickup_hour#10, payment_type#6], [pickup_hour#10, payment_type#6, count(1) AS trip_count#1780L, sum(total_amount#9) AS revenue#1781, avg(tip_amount#8) AS avg_tip#1782]
+   +- Project [payment_type#6, tip_amount#8, total_amount#9, pickup_hour#10]
+      +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+            +- *(1) ColumnarToRow
+               +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [pickup_hour#10 ASC NULLS FIRST, payment_type#6 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(pickup_hour#10 ASC NULLS FIRST, payment_type#6 ASC NULLS FIRST, 200), true, [id=#368]
+      +- HashAggregate(keys=[pickup_hour#10, payment_type#6], functions=[count(1), sum(total_amount#9), avg(tip_amount#8)], output=[pickup_hour#10, payment_type#6, trip_count#1780L, revenue#1781, avg_tip#1782])
+         +- Exchange hashpartitioning(pickup_hour#10, payment_type#6, 200), true, [id=#365]
+            +- HashAggregate(keys=[pickup_hour#10, payment_type#6], functions=[partial_count(1), partial_sum(total_amount#9), partial_avg(tip_amount#8)], output=[pickup_hour#10, payment_type#6, count#2332L, sum#2333, sum#2334, count#2335L])
+               +- InMemoryTableScan [payment_type#6, tip_amount#8, total_amount#9, pickup_hour#10]
+                     +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+                           +- *(1) ColumnarToRow
+                              +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...

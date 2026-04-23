@@ -1,0 +1,11 @@
+api,duration_ms,executor_remaining_memory_bytes,executor_total_memory_bytes,executor_used_memory_bytes,query_id,query_title,row_count,shuffle_read_bytes,shuffle_write_bytes,timestamp_utc
+DataFrame,39807.31,766838656,768186776,1348120,Q1,Complex filter conditions,157,0,0,2026-04-23T19:42:11.085013+00:00
+DataFrame,12202.01,766816372,768186776,1370404,Q2,Daily aggregations,122,0,0,2026-04-23T19:42:23.702579+00:00
+DataFrame,5065.95,766639862,768186776,1546914,Q3,Group by multiple attributes,92,0,0,2026-04-23T19:42:29.115624+00:00
+DataFrame,9664.76,766400483,768186776,1786293,Q4,Sorting and ranking,1,0,0,2026-04-23T19:42:39.127535+00:00
+DataFrame,9571.75,766108301,768186776,2078475,Q5,Window moving average,2856,0,0,2026-04-23T19:42:49.070168+00:00
+DataFrame,4444.02,766413389,768186776,1773387,Q6,Window cumulative revenue,122,0,0,2026-04-23T19:42:53.643282+00:00
+DataFrame,3919.91,766350303,768186776,1836473,Q7,Nested subquery analysis,0,0,0,2026-04-23T19:42:57.711385+00:00
+DataFrame,1128.15,766583037,768186776,1603739,Q8,Broadcast join optimization,0,0,0,2026-04-23T19:42:58.904668+00:00
+DataFrame,1388.58,766232961,768186776,1953815,Q9,Sort-merge join optimization,0,0,0,2026-04-23T19:43:00.386493+00:00
+DataFrame,2222.69,765769713,768186776,2417063,Q10,Partition pruning and caching,31,0,0,2026-04-23T19:43:02.694411+00:00

@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw data and large files (We don't want to upload 2GB of data to Github)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.parquet
+
+# LaTeX Document Files (Do not push report drafts to the code repo)
+*.tex
+*.pdf
+*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Report Assets except the required output
+# We can keep report_assets/metrics but maybe ignore large text files if needed.
+# report_assets/plans_sql/*.txt (commented out in case they want to keep the explain output)
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+desktop.ini

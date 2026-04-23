@@ -1,0 +1,122 @@
+[
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 0,
+    "trip_count": 24,
+    "moving_avg_7h": 24.0
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 1,
+    "trip_count": 31,
+    "moving_avg_7h": 27.5
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 2,
+    "trip_count": 17,
+    "moving_avg_7h": 24.0
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 3,
+    "trip_count": 19,
+    "moving_avg_7h": 22.75
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 4,
+    "trip_count": 20,
+    "moving_avg_7h": 22.2
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 5,
+    "trip_count": 13,
+    "moving_avg_7h": 20.666666666666668
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 6,
+    "trip_count": 11,
+    "moving_avg_7h": 19.285714285714285
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 7,
+    "trip_count": 10,
+    "moving_avg_7h": 17.285714285714285
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 8,
+    "trip_count": 1,
+    "moving_avg_7h": 13.0
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 9,
+    "trip_count": 5,
+    "moving_avg_7h": 11.285714285714286
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 10,
+    "trip_count": 8,
+    "moving_avg_7h": 9.714285714285714
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 11,
+    "trip_count": 12,
+    "moving_avg_7h": 8.571428571428571
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 12,
+    "trip_count": 17,
+    "moving_avg_7h": 9.142857142857142
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 13,
+    "trip_count": 9,
+    "moving_avg_7h": 8.857142857142858
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 14,
+    "trip_count": 10,
+    "moving_avg_7h": 8.857142857142858
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 15,
+    "trip_count": 14,
+    "moving_avg_7h": 10.714285714285714
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 16,
+    "trip_count": 21,
+    "moving_avg_7h": 13.0
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 17,
+    "trip_count": 15,
+    "moving_avg_7h": 14.0
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 18,
+    "trip_count": 18,
+    "moving_avg_7h": 14.857142857142858
+  },
+  {
+    "pickup_date": "2015-01-01",
+    "pickup_hour": 19,
+    "trip_count": 13,
+    "moving_avg_7h": 14.285714285714286
+  }
+]

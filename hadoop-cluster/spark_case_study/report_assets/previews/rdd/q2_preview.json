@@ -1,0 +1,162 @@
+[
+  {
+    "pickup_date": "2015-01-01",
+    "total_revenue": 8783.699999999993,
+    "avg_distance": 40.74421505193336,
+    "trip_count": 331,
+    "max_amount": 169.2,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-02",
+    "total_revenue": 6128.55,
+    "avg_distance": 40.74461659587237,
+    "trip_count": 251,
+    "max_amount": 143.3,
+    "min_amount": 1.3
+  },
+  {
+    "pickup_date": "2015-01-03",
+    "total_revenue": 6487.989999999997,
+    "avg_distance": 40.7366352706659,
+    "trip_count": 244,
+    "max_amount": 258.3,
+    "min_amount": 0.3
+  },
+  {
+    "pickup_date": "2015-01-04",
+    "total_revenue": 7465.619999999998,
+    "avg_distance": 40.73949644088745,
+    "trip_count": 200,
+    "max_amount": 480.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-05",
+    "total_revenue": 7962.8499999999985,
+    "avg_distance": 40.74449256115162,
+    "trip_count": 283,
+    "max_amount": 499.3,
+    "min_amount": 0.3
+  },
+  {
+    "pickup_date": "2015-01-06",
+    "total_revenue": 7724.419999999996,
+    "avg_distance": 40.749549865722656,
+    "trip_count": 299,
+    "max_amount": 200.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-07",
+    "total_revenue": 9518.629999999997,
+    "avg_distance": 40.743957947347766,
+    "trip_count": 321,
+    "max_amount": 400.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-08",
+    "total_revenue": 7377.939999999998,
+    "avg_distance": 40.74653255093482,
+    "trip_count": 310,
+    "max_amount": 160.4,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-09",
+    "total_revenue": 7323.089999999997,
+    "avg_distance": 40.7465109006323,
+    "trip_count": 297,
+    "max_amount": 122.7,
+    "min_amount": 2.7
+  },
+  {
+    "pickup_date": "2015-01-10",
+    "total_revenue": 8366.009999999995,
+    "avg_distance": 40.7451174346494,
+    "trip_count": 355,
+    "max_amount": 203.02,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-11",
+    "total_revenue": 9360.690000000002,
+    "avg_distance": 40.73685324265182,
+    "trip_count": 326,
+    "max_amount": 195.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-12",
+    "total_revenue": 7861.959999999997,
+    "avg_distance": 40.74584776779701,
+    "trip_count": 261,
+    "max_amount": 490.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-13",
+    "total_revenue": 7766.089999999997,
+    "avg_distance": 40.74237983982737,
+    "trip_count": 328,
+    "max_amount": 140.8,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-14",
+    "total_revenue": 7026.359999999999,
+    "avg_distance": 40.74068253749126,
+    "trip_count": 296,
+    "max_amount": 230.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-15",
+    "total_revenue": 7858.779999999997,
+    "avg_distance": 40.73983654371053,
+    "trip_count": 339,
+    "max_amount": 110.7,
+    "min_amount": 2.2
+  },
+  {
+    "pickup_date": "2015-01-16",
+    "total_revenue": 8287.489999999996,
+    "avg_distance": 40.74097806813262,
+    "trip_count": 309,
+    "max_amount": 145.49,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-17",
+    "total_revenue": 7462.999999999996,
+    "avg_distance": 40.74430976893364,
+    "trip_count": 297,
+    "max_amount": 175.3,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-18",
+    "total_revenue": 6304.969999999998,
+    "avg_distance": 40.741174673317836,
+    "trip_count": 233,
+    "max_amount": 238.8,
+    "min_amount": 0.0
+  },
+  {
+    "pickup_date": "2015-01-19",
+    "total_revenue": 6202.579999999999,
+    "avg_distance": 40.7386777853664,
+    "trip_count": 237,
+    "max_amount": 170.3,
+    "min_amount": 3.3
+  },
+  {
+    "pickup_date": "2015-01-20",
+    "total_revenue": 6659.5899999999965,
+    "avg_distance": 40.74161367750354,
+    "trip_count": 257,
+    "max_amount": 112.05,
+    "min_amount": 3.0
+  }
+]

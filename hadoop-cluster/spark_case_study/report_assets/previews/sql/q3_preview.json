@@ -1,0 +1,142 @@
+[
+  {
+    "pickup_hour": 0,
+    "payment_type": "1",
+    "trip_count": 513,
+    "revenue": 21562.74,
+    "avg_tip": 6.173918128654971
+  },
+  {
+    "pickup_hour": 0,
+    "payment_type": "2",
+    "trip_count": 337,
+    "revenue": 5530.949999999999,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 0,
+    "payment_type": "3",
+    "trip_count": 6,
+    "revenue": 69.38,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 0,
+    "payment_type": "4",
+    "trip_count": 1,
+    "revenue": 54.3,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 1,
+    "payment_type": "1",
+    "trip_count": 403,
+    "revenue": 14766.099999999999,
+    "avg_tip": 4.701017369727047
+  },
+  {
+    "pickup_hour": 1,
+    "payment_type": "2",
+    "trip_count": 286,
+    "revenue": 5063.75,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 1,
+    "payment_type": "3",
+    "trip_count": 4,
+    "revenue": 65.19999999999999,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 1,
+    "payment_type": "4",
+    "trip_count": 1,
+    "revenue": 3.8,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 2,
+    "payment_type": "1",
+    "trip_count": 301,
+    "revenue": 10343.999999999996,
+    "avg_tip": 5.2468438538205975
+  },
+  {
+    "pickup_hour": 2,
+    "payment_type": "2",
+    "trip_count": 222,
+    "revenue": 3821.599999999999,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 2,
+    "payment_type": "3",
+    "trip_count": 6,
+    "revenue": 46.300000000000004,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 2,
+    "payment_type": "4",
+    "trip_count": 3,
+    "revenue": 21.400000000000002,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 3,
+    "payment_type": "1",
+    "trip_count": 254,
+    "revenue": 9086.86,
+    "avg_tip": 6.458543307086615
+  },
+  {
+    "pickup_hour": 3,
+    "payment_type": "2",
+    "trip_count": 175,
+    "revenue": 2894.6200000000003,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 3,
+    "payment_type": "3",
+    "trip_count": 3,
+    "revenue": 43.89999999999999,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 3,
+    "payment_type": "4",
+    "trip_count": 1,
+    "revenue": 4.8,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 4,
+    "payment_type": "1",
+    "trip_count": 209,
+    "revenue": 8647.489999999998,
+    "avg_tip": 5.2710526315789465
+  },
+  {
+    "pickup_hour": 4,
+    "payment_type": "2",
+    "trip_count": 199,
+    "revenue": 3925.13,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 4,
+    "payment_type": "3",
+    "trip_count": 7,
+    "revenue": 136.8,
+    "avg_tip": 0.0
+  },
+  {
+    "pickup_hour": 4,
+    "payment_type": "4",
+    "trip_count": 2,
+    "revenue": 6.109999999999999,
+    "avg_tip": 0.0
+  }
+]

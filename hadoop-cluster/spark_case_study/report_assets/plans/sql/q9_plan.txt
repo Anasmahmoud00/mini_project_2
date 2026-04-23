@@ -1,0 +1,68 @@
+== Parsed Logical Plan ==
+'Sort ['z.Borough ASC NULLS FIRST, 't.pickup_hour ASC NULLS FIRST], true
++- 'UnresolvedHint MERGE, ['t, 'z]
+   +- 'Aggregate ['z.Borough, 't.pickup_hour], ['z.Borough, 't.pickup_hour, 'COUNT(1) AS trip_count#8978, 'SUM('t.total_amount) AS revenue#8979]
+      +- 'Join Inner, ('t.PULocationID = 'z.LocationID)
+         :- 'SubqueryAlias t
+         :  +- 'UnresolvedRelation [trips]
+         +- 'SubqueryAlias z
+            +- 'UnresolvedRelation [zones]
+
+== Analyzed Logical Plan ==
+Borough: string, pickup_hour: int, trip_count: bigint, revenue: double
+Project [Borough#114, pickup_hour#10, trip_count#8978L, revenue#8979]
++- Sort [Borough#114 ASC NULLS FIRST, pickup_hour#10 ASC NULLS FIRST], true
+   +- Aggregate [Borough#114, pickup_hour#10], [Borough#114, pickup_hour#10, count(1) AS trip_count#8978L, sum(total_amount#9) AS revenue#8979]
+      +- Join Inner, (PULocationID#2 = LocationID#113)
+         :- ResolvedHint (strategy=merge)
+         :  +- SubqueryAlias t
+         :     +- SubqueryAlias trips
+         :        +- Relation[pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] parquet
+         +- ResolvedHint (strategy=merge)
+            +- SubqueryAlias z
+               +- SubqueryAlias zones
+                  +- Filter isnotnull(LocationID#113)
+                     +- Project [cast(LocationID#105 as int) AS LocationID#113, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                        +- Relation[LocationID#105,Borough#106,Zone#107,service_zone#108] csv
+
+== Optimized Logical Plan ==
+Sort [Borough#114 ASC NULLS FIRST, pickup_hour#10 ASC NULLS FIRST], true
++- Aggregate [Borough#114, pickup_hour#10], [Borough#114, pickup_hour#10, count(1) AS trip_count#8978L, sum(total_amount#9) AS revenue#8979]
+   +- Project [total_amount#9, pickup_hour#10, Borough#114]
+      +- Join Inner, (PULocationID#2 = LocationID#113), leftHint=(strategy=merge), rightHint=(strategy=merge)
+         :- Project [PULocationID#2, total_amount#9, pickup_hour#10]
+         :  +- Filter isnotnull(PULocationID#2)
+         :     +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+         :           +- *(1) ColumnarToRow
+         :              +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+         +- Project [LocationID#113, Borough#114]
+            +- Filter isnotnull(LocationID#113)
+               +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+                     +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                        +- *(1) Filter isnotnull(LocationID#105)
+                           +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [Borough#114 ASC NULLS FIRST, pickup_hour#10 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(Borough#114 ASC NULLS FIRST, pickup_hour#10 ASC NULLS FIRST, 200), true, [id=#3769]
+      +- HashAggregate(keys=[Borough#114, pickup_hour#10], functions=[count(1), sum(total_amount#9)], output=[Borough#114, pickup_hour#10, trip_count#8978L, revenue#8979])
+         +- Exchange hashpartitioning(Borough#114, pickup_hour#10, 200), true, [id=#3766]
+            +- HashAggregate(keys=[Borough#114, pickup_hour#10], functions=[partial_count(1), partial_sum(total_amount#9)], output=[Borough#114, pickup_hour#10, count#9854L, sum#9855])
+               +- Project [total_amount#9, pickup_hour#10, Borough#114]
+                  +- SortMergeJoin [PULocationID#2], [LocationID#113], Inner
+                     :- Sort [PULocationID#2 ASC NULLS FIRST], false, 0
+                     :  +- Exchange hashpartitioning(PULocationID#2, 200), true, [id=#3758]
+                     :     +- Filter isnotnull(PULocationID#2)
+                     :        +- InMemoryTableScan [PULocationID#2, total_amount#9, pickup_hour#10], [isnotnull(PULocationID#2)]
+                     :              +- InMemoryRelation [pickup_datetime#0, dropoff_datetime#1, PULocationID#2, DOLocationID#3, passenger_count#4, trip_distance#5, payment_type#6, fare_amount#7, tip_amount#8, total_amount#9, pickup_hour#10, trip_duration_min#11, fare_per_mile#12, tip_rate#13, pickup_date#14], StorageLevel(disk, memory, 1 replicas)
+                     :                    +- *(1) ColumnarToRow
+                     :                       +- FileScan parquet [pickup_datetime#0,dropoff_datetime#1,PULocationID#2,DOLocationID#3,passenger_count#4,trip_distance#5,payment_type#6,fare_amount#7,tip_amount#8,total_amount#9,pickup_hour#10,trip_duration_min#11,fare_per_mile#12,tip_rate#13,pickup_date#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex[hdfs://namenode:9000/user/student/spark_case_study/curated_taxi_parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<pickup_datetime:timestamp,dropoff_datetime:timestamp,PULocationID:int,DOLocationID:int,pas...
+                     +- Sort [LocationID#113 ASC NULLS FIRST], false, 0
+                        +- Exchange hashpartitioning(LocationID#113, 200), true, [id=#3759]
+                           +- Filter isnotnull(LocationID#113)
+                              +- InMemoryTableScan [LocationID#113, Borough#114], [isnotnull(LocationID#113)]
+                                    +- InMemoryRelation [LocationID#113, Borough#114, Zone#115, service_zone#116], StorageLevel(disk, memory, 1 replicas)
+                                          +- *(1) Project [LocationID#105, coalesce(Borough#106, Unknown) AS Borough#114, coalesce(Zone#107, Unknown) AS Zone#115, coalesce(service_zone#108, Unknown) AS service_zone#116]
+                                             +- *(1) Filter isnotnull(LocationID#105)
+                                                +- FileScan csv [LocationID#105,Borough#106,Zone#107,service_zone#108] Batched: false, DataFilters: [isnotnull(LocationID#105)], Format: CSV, Location: InMemoryFileIndex[file:/tmp/project/spark_case_study/data/raw/taxi_zone_lookup.csv], PartitionFilters: [], PushedFilters: [IsNotNull(LocationID)], ReadSchema: struct<LocationID:int,Borough:string,Zone:string,service_zone:string>
