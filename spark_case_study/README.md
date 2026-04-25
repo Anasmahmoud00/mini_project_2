@@ -22,7 +22,7 @@ spark_case_study/
 
 ---
 
-## 🛠️ Cluster Configuration
+##  Cluster Configuration
 To simulate a real-world Big Data environment, this project runs on a distributed, multi-container Docker cluster locally. The configuration is defined in the `docker-compose.yml` file.
 
 The deployed cluster includes:
@@ -38,7 +38,7 @@ docker compose up -d --scale spark-worker=4
 
 ---
 
-## 🚀 Instructions to Run
+##  Instructions to Run
 
 ### Step 1: Start the Distributed Cluster
 Navigate your terminal (CMD) to the directory containing `docker-compose.yml` and start the Hadoop/Spark ecosystem:
